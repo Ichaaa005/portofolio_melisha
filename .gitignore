@@ -43,4 +43,5 @@ next-env.d.ts
 
 /dev.db
 /prisma/*.db
+!prisma/seed.db
 /prisma/*-journal

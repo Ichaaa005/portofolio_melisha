@@ -25,6 +25,20 @@ Skill dikelola dari kartu Skill di dashboard Admin.
 
 Konten Admin disimpan di database SQLite proyek ini.
 
+## Database & deployment
+
+- Konten disimpan di SQLite. Di lokal dipakai `dev.db`; kalau file itu belum
+  ada, aplikasi menyalin `prisma/seed.db` otomatis (schema + konten portfolio,
+  tanpa data uji).
+- `prisma/seed.db` adalah template database untuk deployment. Kalau ada perubahan
+  schema, jalankan migrasi lalu perbarui seed (mis. salin ulang `dev.db` yang
+  sudah ter-migrate ke `prisma/seed.db` setelah membersihkan data uji).
+- Vercel: file di dalam bundle read-only, jadi aplikasi menulis salinan seed ke
+  `/tmp/portfolio.db` per instance. Artinya data yang ditulis lewat `/admin`
+  atau form kontak tersimpan di instance itu dan bisa hilang saat cold start.
+  Untuk penyimpanan yang permanen, pindah ke database managed dan sesuaikan
+  adapter Prisma serta schema; kode ini saat ini memakai SQLite lokal.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

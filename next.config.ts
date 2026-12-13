@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
+  outputFileTracingIncludes: {
+    "/**": ["./prisma/seed.db"],
+  },
   turbopack: {
     root: path.resolve(process.cwd()),
     rules: {
