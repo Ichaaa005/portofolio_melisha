@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { about } from "@/data/about";
 import { certificates } from "@/data/certificates";
 import { education } from "@/data/education";
@@ -41,6 +42,8 @@ function normalizeSocialLinkHref(
 }
 
 export async function getPortfolioContent(): Promise<PortfolioContent> {
+  await connection();
+
   const saved = await prisma.portfolioContent.findUnique({
     where: { id: "main" },
     select: { payload: true },
