@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { io } from "next/cache";
 import ContactForm from "./ContactForm";
 import SectionHeading from "../components/SectionHeading";
 import { getPortfolioContent } from "@/actions/portfolio";
@@ -23,6 +24,7 @@ export default function ContactPage() {
 }
 
 async function ContactContent() {
+  await io();
   const { personal, socialLinks } = await getPortfolioContent();
   const usableSocialLinks = socialLinks.filter((link) => link.href.trim() !== "");
 

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Suspense } from "react";
+import { io } from "next/cache";
 import { getProjects, getSkillsList, type Project, type Skill } from "@/data";
 import { getPortfolioContent } from "@/actions/portfolio";
 import type { AboutContent } from "@/data/about";
@@ -31,11 +33,26 @@ function periodLabel(startYear: string, endYear: string): string {
   return `${startYear || "—"} — ${endYear || "—"}`;
 }
 
-export default async function Home() {
-  return <HomeContent />;
+export default function Home() {
+  return (
+    <Suspense fallback={<HomeFallback />}>
+      <HomeContent />
+    </Suspense>
+  );
+}
+
+function HomeFallback() {
+  return (
+    <main id="main" className="flex-1">
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
+        <p className="text-sm leading-7 text-muted">Memuat portofolio...</p>
+      </div>
+    </main>
+  );
 }
 
 async function HomeContent() {
+  await io();
   const [skills, projects, content] = await Promise.all([
     getSkillsList(),
     getProjects(),
